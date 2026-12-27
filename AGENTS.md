@@ -1,0 +1,4 @@
+- Don't format code (no `vp check --fix`, no `vp fmt`): the pre-commit hook does it. Check with `vp lint` and `vp test`.
+- Heavy commands run capped: `systemd-run --user --scope --quiet -p MemoryMax=3G -p MemorySwapMax=0 vp lint`.
+- Temporary files go in ~/dev/tmp, never /tmp.
+- Tests, screenshots and trial runs never touch the real sessions or the real providers: tests/_env.ts, or `AIUSE_USERDATA` with `AIUSE_UPSTREAM` pointing at tools/sample-providers.ts.

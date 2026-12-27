@@ -1,0 +1,85 @@
+# pnpm's settings for this project (supply-chain safety):
+# - a version published less than 3 days ago is not installed (time for a bad release to be caught);
+# - no dependency here runs an install script (Electron fetches its runtime on first use).
+minimumReleaseAge: 4320
+allowBuilds:
+  electron-winstaller: false # Windows Squirrel installers: not used (NSIS)
+
+# Vite+ bundles Vite and Vitest: packages asking for them get those same copies (vp toolchain lists them)
+overrides:
+  vite@*: "catalog:"
+  vitest@*: "catalog:"
+  # GHSA-rfgr-cjwv-66j6 (semver's range parsing; fixed in 7.8.6): electron-updater and electron-builder still ask
+  # for ~7.7. Drop this once they take 7.8.6 or later.
+  semver@>=7.0.0 <7.8.6: ^7.8.6
+catalog:
+  vite: npm:@voidzero-dev/vite-plus-core@8.4.5000
+  vite-plus: 1.12.0
+  vitest: 5.1.2 # the one vite-plus bundles
+peerDependencyRules:
+  allowAny:
+    - vite
+  allowedVersions:
+    vite: "*"
+minimumReleaseAgeExclude:
+  - vite-plus
+  - "@voidzero-dev/*"
+  - oxlint
+  - "@oxlint/*"
+  - oxlint-tsgolint
+  - "@oxlint-tsgolint/*"
+  - oxfmt
+  - "@oxfmt/*"
+  - vitest
+  - "@vitest/*"
+  # our own packages (nodeapk): no waiting for our own releases
+  - "@sigmasd/*"
+
+# `vp update --latest` takes every package to its latest major, except these: @types/node describes the Node inside
+# Electron and nodeapk (24), and Vite+ and the Vite and Vitest it bundles move together with `vp migrate`.
+updateConfig:
+  ignoreDependencies:
+    - "@types/node"
+    - vite-plus
+    - vite
+    - vitest
+
+# Known and checked, muted so that anything new stands out (exact versions: a newer one would warn again).
+# Deprecated, not dangerous: old dependencies of Electron's packaging tools (electron-builder → @electron/get,
+# @electron/asar, electron-winstaller), which only run while a package is built; lodash.isequal (electron-updater):
+# unmaintained, not broken. As of December 2026.
+allowedDeprecatedVersions:
+  boolean: 3.2.0
+  glob: 7.2.3
+  inflight: 1.0.6
+  lodash.isequal: 4.5.0
+  rimraf: 2.6.3
+auditConfig:
+  ignoreGhsas:
+    # tar 7 and minimatch < 11.0.8: every path to them goes through electron-builder (checked 27 December 2026),
+    # unpacking its own downloads and matching the app's own files while a package is built, so never in the app.
+    # Fixed only in new majors (tar 8, minimatch 11) that app-builder-lib doesn't take yet: drop these when it does.
+    - GHSA-25mm-r35j-6hgm
+    - GHSA-343g-5v7x-x325
+    - GHSA-3wwj-8j6r-q339
+    - GHSA-4pf9-5fpx-xmr6
+    - GHSA-5qxq-cgm8-6j7r
+    - GHSA-6wwr-g865-f46r
+    - GHSA-72fp-85cc-g945
+    - GHSA-7c32-79xj-j3jp
+    - GHSA-9239-v992-p74f
+    - GHSA-98v3-7xjr-fg83
+    - GHSA-9hmx-4f52-v64x
+    - GHSA-c859-jr93-m5j4
+    - GHSA-ffhw-4r4q-5cwv
+    - GHSA-g3hv-75wg-m249
+    - GHSA-gvrf-jx37-rjv5
+    - GHSA-hqgx-p3r3-2cfg
+    - GHSA-jmj2-9c5q-vw73
+    - GHSA-mhqm-9wj8-w7r4
+    - GHSA-mpg7-vg3p-wc3m
+    - GHSA-p96f-8xj2-g85p
+    - GHSA-qv2w-fc3h-pm27
+    - GHSA-rgjp-p5j7-w36x
+    - GHSA-wpwg-r92p-fjjh
+    - GHSA-xm6h-2993-3ch9

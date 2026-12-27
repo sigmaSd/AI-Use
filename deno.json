@@ -10,12 +10,7 @@
     "@sigmasd/denoapk/handler": "jsr:@sigmasd/denoapk@0.10.0/handler",
     "qrcode-generator": "npm:qrcode-generator@^2.0.4"
   },
-  "exclude": [
-    ".flatpak-builder",
-    "build",
-    "dist",
-    "src/web/dist"
-  ],
+  "exclude": [".flatpak-builder", "build", "dist", "src/web/dist"],
   "tasks": {
     "bundle": "deno bundle --platform browser src/web/main.ts -o src/web/dist/app.js",
     "test": "deno test --allow-net --allow-read --allow-sys src/",

@@ -1,6 +1,9 @@
-report
-io.github.sigmasd.aiuse
-dist
-build/
+app/ui/dist/
+.claude/worktrees/
+dist/
+.env
+node_modules/
+.vitest/
+*.keystore
 .flatpak-builder/
-src/web/dist/
+build/

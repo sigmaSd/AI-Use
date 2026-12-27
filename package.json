@@ -1,0 +1,52 @@
+{
+  "name": "aiuse",
+  "version": "0.7.0",
+  "private": true,
+  "description": "Usage monitor for Claude.ai, ChatGPT and OpenCode Go: limits, reset countdowns, spend and allowances in one window.",
+  "homepage": "https://github.com/sigmaSd/AI-Use",
+  "license": "MIT",
+  "author": "sigmaSd",
+  "type": "module",
+  "main": "dist/app/electron.mjs",
+  "scripts": {
+    "dev": "vp build && vp pack && electron . --dev",
+    "dist": "node tools/dist-check.ts && vp build && vp pack && electron-builder --config shell/electron/builder.yml",
+    "appimage": "vp build && vp pack && electron-builder --config shell/electron/builder.yml --linux AppImage",
+    "install-app": "vp run appimage && node tools/install.ts",
+    "install-dev": "node tools/install-dev.ts",
+    "apk": "vp build && vp pack && nodeapk build",
+    "android-dev": "vp build && vp pack && nodeapk build --dev --install"
+  },
+  "dependencies": {
+    "@fontsource-variable/inter": "^5.3.2",
+    "electron-updater": "6.8.11",
+    "qrcode-generator": "^2.0.4"
+  },
+  "devDependencies": {
+    "@sigmasd/nodeapk": "^0.3.0",
+    "@types/node": "^24.19.5",
+    "electron": "45.8.2",
+    "electron-builder": "26.18.0",
+    "typescript": "^7.1.2",
+    "vite-plus": "catalog:"
+  },
+  "engines": {
+    "node": ">=24.11"
+  },
+  "packageManager": "pnpm@12.30.1",
+  "desktopName": "io.github.sigmasd.aiuse.desktop",
+  "nodeapk": {
+    "id": "io.github.sigmasd.aiuse",
+    "name": "AI Usage",
+    "icon": "app/icon.png",
+    "entry": "dist/android/android.mjs",
+    "files": [
+      "dist/android",
+      "app/ui/dist"
+    ],
+    "permissions": [
+      "camera"
+    ]
+  },
+  "productName": "AI Usage"
+}

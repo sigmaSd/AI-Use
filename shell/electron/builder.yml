@@ -1,0 +1,71 @@
+# Packaging (`vp run dist`, or `vp run appimage` for Linux's AppImage alone): electron-builder, into dist/packages/.
+# The package holds Electron, the packed main process (dist/app/), the built page (app/ui/dist/) and the icon; no
+# node_modules: everything is bundled. The phone's app is packaged by nodeapk instead (package.json).
+# Nothing is signed with a developer certificate.
+
+appId: io.github.sigmasd.aiuse
+productName: AI Usage
+copyright: Copyright © 2026 sigmaSd
+directories:
+  output: dist/packages
+files:
+  - dist/app/**
+  - app/ui/dist/**
+  - app/icon.png
+  - package.json
+  - "!**/node_modules/**"
+asar: true
+
+linux:
+  target: [AppImage, deb, rpm]
+  category: Utility
+  icon: app/icon.png
+  executableName: aiuse
+  maintainer: sigmaSd
+  synopsis: Claude, ChatGPT and OpenCode Go usage in one window
+  description: Limits, reset countdowns, spend and monthly allowances of your Claude.ai, ChatGPT and OpenCode Go accounts, with the free resets you hold and when they expire.
+  syncDesktopName: true # the window belongs to io.github.sigmasd.aiuse.desktop (package.json desktopName)
+  desktop:
+    entry:
+      Name: AI Usage
+      Comment: Claude, ChatGPT and OpenCode Go usage in one window
+      Keywords: claude;chatgpt;opencode;usage;limits;
+appImage:
+  artifactName: AI-Usage-${version}-${arch}.AppImage
+# the current AppImage runtime (libfuse 3 built in): the old default needs FUSE 2, gone from Fedora
+toolsets:
+  appimage: "1.0.3"
+deb:
+  artifactName: aiuse_${version}_${arch}.deb
+rpm:
+  artifactName: aiuse-${version}.${arch}.rpm
+  # no /usr/lib/.build-id links: every Electron app ships the same binaries, so two of them installed with
+  # dnf conflict ("file /usr/lib/.build-id/… conflicts with file from package …")
+  fpm: ["--rpm-rpmbuild-define", "_build_id_links none"]
+
+win:
+  target: nsis
+  icon: app/icon.png
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  artifactName: AI-Usage-${version}-setup.exe
+
+mac:
+  target: [dmg, zip] # the zip is what automatic updates download
+  category: public.app-category.utilities
+  icon: app/icon.png
+  artifactName: AI-Usage-${version}-${arch}.${ext}
+  # Ad-hoc signed ("-"): Apple Silicon refuses to run an app with no signature at all. Without the hardened runtime,
+  # which with an ad-hoc signature rejects Electron's own frameworks.
+  identity: "-"
+  hardenedRuntime: false
+
+# Where updates come from (shell/electron/updates.ts): this repository's releases. The app asks github.com once at
+# launch and once a day.
+publish:
+  provider: github
+  owner: sigmaSd
+  repo: AI-Use
+  releaseType: draft # published once every system's build is in (.github/workflows/release.yml)

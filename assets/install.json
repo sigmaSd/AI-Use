@@ -1,7 +1,0 @@
-{
-  "name": "AI Usage",
-  "id": "io.github.sigmasd.aiuse",
-  "version": "0.2.0",
-  "description": "AI usage monitor — Claude.ai + OpenCode Go rate limits and usage",
-  "icon": "icon.svg"
-}

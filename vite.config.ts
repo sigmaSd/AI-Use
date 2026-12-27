@@ -36,11 +36,10 @@ export default defineConfig({
 
   fmt: {
     printWidth: 110,
-    ignorePatterns: ["app/ui/dist/**", "dist/**", "scripts/**", "flatpak/**", "pnpm-lock.yaml", "*.md"],
+    ignorePatterns: ["app/ui/dist/**", "dist/**", "pnpm-lock.yaml", "*.md"],
   },
   lint: {
-    // scripts/: left by the Deno version
-    ignorePatterns: ["app/ui/dist/**", "dist/**", "scripts/**"],
+    ignorePatterns: ["app/ui/dist/**", "dist/**"],
     options: { typeAware: true, typeCheck: true },
     rules: {
       // deliberate here: the page starts work it doesn't wait for (each catches and shows its own errors)

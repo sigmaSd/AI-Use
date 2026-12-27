@@ -5,5 +5,3 @@ dist/
 node_modules/
 .vitest/
 *.keystore
-.flatpak-builder/
-build/

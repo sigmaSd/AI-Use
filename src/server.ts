@@ -19,7 +19,7 @@ import { createServer, type IncomingMessage, type ServerResponse } from "node:ht
 import { extname, join, resolve, sep } from "node:path";
 import { CSP, guard } from "./guard.ts";
 import { Pairing } from "./pairing.ts";
-import { getRemote, NotAllowed } from "./remote.ts";
+import { getRemote, NotAllowed, whyUnreachable } from "./remote.ts";
 import type { Saved } from "./saved.ts";
 import { isProvider } from "./signin.ts";
 import { pickTokens, type Provider, type TokenFields } from "./tokens.ts";
@@ -94,9 +94,9 @@ async function remote(req: IncomingMessage, res: ServerResponse, upstream?: stri
     answer = await getRemote(url, sent, { upstream });
   } catch (e) {
     if (e instanceof NotAllowed) throw new BadRequest(e.message);
-    const { name, message, cause } = e as Error;
-    const why = name === "TimeoutError" ? "no answer in time" : ((cause as Error)?.message ?? message);
-    return send(res, 502, { unreachable: `${URL.parse(url)?.hostname}: ${why}` });
+    const unreachable = `${URL.parse(url)?.hostname}: ${whyUnreachable(e)}`;
+    console.warn(`${new Date().toISOString()} ${unreachable}`);
+    return send(res, 502, { unreachable });
   }
   res.writeHead(200, {
     "content-type": answer.contentType,

@@ -1,6 +1,6 @@
 {
   "name": "aiuse",
-  "version": "0.7.0",
+  "version": "0.7.1",
   "private": true,
   "description": "Usage monitor for Claude.ai, ChatGPT and OpenCode Go: limits, reset countdowns, spend and allowances in one window.",
   "homepage": "https://github.com/sigmaSd/AI-Use",
